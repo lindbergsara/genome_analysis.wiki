@@ -11,7 +11,7 @@ The basic analyses that will be performed is genome assembly with PacBio reads, 
 * 27/4 Comparative genomics
 * 11/5 RNA mapping
 * 13/5 Compulsory computer Lab
-* 18/5 Deadline for handing in Git Wiki+ slides
+* 18/5 Deadline for handing in Git Wiki + slides
 * 24/5 Mandatory Seminar 
 
 ## What types of data will you be handling?
