@@ -22,6 +22,8 @@ The data will be assembled genomes, RNA-Seq data and Tn-Seq data.
 The metadata will be stored in a spreadsheet table with one sample per row and one variable per column. Informative names will be used for the attributes and the data will be saved in plain text files (.tsv or .csv). 
 
 ### Working directory
-When creating the working directory the data and code will be separated. The code and small data files will be kept in a repository with version control, while the big data files will not be included in the repository. The different files will be saved with unique and informative names. However, the raw data will be kept with the original names.
+When creating the working directory the data and code will be separated. The code and small data files will be kept in a repository with version control, while the big data files will not be included in the repository. The different files will be saved with unique and informative names. However, the raw data will be kept with the original names and fetched with symbolic links.
 
-The folders will be generated with numbers in their names. This might be helpful to remember in which order the analyses was performed.      
+Some of the folders/files will be generated with numbers in their names. This might be helpful to remember in which order the analyses was performed and when the files was created.   
+
+Big data files will be compressed to save storage resources, especially files in FASTQ and SAM format.     
