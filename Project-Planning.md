@@ -4,7 +4,7 @@ The purpose with this project is to identify genes that contribute to growth of 
 ## What type of analyses will be performed?
 The basic analyses that will be performed is genome assembly with PacBio reads, assembly evaluation, structural and functional annotation, synteny comparison with a closely related genome, reads preprocessing (trimming + quality check), RNA-Seq reads alignment against the assembled genome and differential expression analysis between rich medium and heat-inactivated serum conditions. 
 
-## What is the time frame for your project?
+## What is the time frame for the project?
 * 29/3 Project planning
 * 8/4 Compulsory computer Lab
 * 19/4 Genome Assembly + Genome annotation
@@ -14,8 +14,14 @@ The basic analyses that will be performed is genome assembly with PacBio reads, 
 * 18/5 Deadline for handing in Git Wiki + slides
 * 24/5 Mandatory Seminar 
 
-## What types of data will you be handling?
+## What types of data will be handled?
 The data will be assembled genomes, RNA-Seq data and Tn-Seq data. 
 
-## How will you organize your data?
+## How will the data be organized?
+### Metadata
+The metadata will be stored in a spreadsheet table with one sample per row and one variable per column. Informative names will be used for the attributes and the data will be saved in plain text files (.tsv or .csv). 
 
+### Working directory
+When creating the working directory the data and code will be separated. The code and small data files will be kept in a repository with version control, while the big data files will not be included in the repository. The different files will be saved with unique and informative names. However, the raw data will be kept with the original names.
+
+The folders will be generated with numbers in their names. This might be helpful to remember in which order the analyses was performed.      
