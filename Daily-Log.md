@@ -8,4 +8,4 @@ Copied the Github repository to UPPMAX, created folder structure, .gitignore fil
 Created script to perform genome assembly on the PacBio sequences and submitted as batch job. Created script to perform quality control on the Illumina sequences and submitted as batch job.
 
 ### 11/4 
-Submitted batch job to perform trimming on the Illumina sequences. 
+Submitted batch job to perform trimming on the Illumina sequences. Performed FastQC on the trimmed Illumina sequences and compared with the quality of the raw sequences.   
