@@ -11,7 +11,9 @@ Created script to perform genome assembly on the PacBio sequences and submitted 
 Submitted batch job to perform trimming on the Illumina sequences. Performed FastQC on the trimmed Illumina sequences and compared with the quality of the raw sequences.   
 
 ### 14/4
-Downloaded reference genome from NCBI with accession number GCF_001720945.1. Transferred to UPPMAX with scp.  
+Downloaded reference genome from NCBI with accession number GCF_001720945.1. Transferred to UPPMAX with scp. 
 
 ### 18/4
-Created script to perform assembly evaluation on the contigs and submitted as batch job.
+Created script to perform assembly evaluation on the contigs and submitted as batch job. Performed structural and functional annotation with Prokka.   
+
+
