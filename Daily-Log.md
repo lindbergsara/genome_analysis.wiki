@@ -12,3 +12,6 @@ Submitted batch job to perform trimming on the Illumina sequences. Performed Fas
 
 ### 14/4
 Downloaded reference genome from NCBI with accession number GCF_001720945.1. Transferred to UPPMAX with scp.  
+
+### 18/4
+Created script to perform assembly evaluation on the contigs and submitted as batch job.
