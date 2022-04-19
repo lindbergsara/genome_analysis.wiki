@@ -14,6 +14,9 @@ Submitted batch job to perform trimming on the Illumina sequences with Trimmomat
 Downloaded reference genome from NCBI with accession number GCF_001720945.1. Transferred to UPPMAX with scp. 
 
 ### 18/4
-Created script to perform assembly evaluation on the contigs, from the genome assembly, with Quast and submitted as batch job. Performed structural and functional annotation with Prokka.   
+Created a script to perform assembly evaluation on the contigs from the genome assembly with Quast and submitted as batch job. Performed structural and functional annotation with Prokka. 
+
+### 19/4
+Downloaded a _E. faecium_ genome from the NCBI Genome database (https://www.ncbi.nlm.nih.gov/bioproject/PRJEB19025) to my local computer and transferred to UPPMAX with scp. Created a blast database of the FASTA sequence and used the database during the homology search. The search was performed with BLASTn and the assembled genome was used as query. 
 
 
