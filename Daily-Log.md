@@ -23,4 +23,4 @@ Downloaded _E. faecium_ genome from the NCBI Genome database (https://www.ncbi.n
 Started to write a script for aligning the RNA-Seq reads to the assembled genome.
 
 ### 3/5 
-Continued with the RNA mapping and submitted as batch job. Started with the differential expression analysis with Htseq.
+Continued with the RNA mapping and submitted as batch job. Started to create a script for the differential expression analysis, deleted the FASTA sequence from the annotated .gff file. 
