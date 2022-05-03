@@ -19,4 +19,8 @@ Created a script to perform assembly evaluation on the contigs from the genome a
 ### 19/4
 Downloaded _E. faecium_ genome from the NCBI Genome database (https://www.ncbi.nlm.nih.gov/bioproject/PRJEB19025) to local computer and transferred to UPPMAX with scp. Created a blast database of the FASTA sequence and used the database during the homology search. The search was performed with BLASTn, where the assembled genome was used as query. 
 
+### 28/4
+Started to write a script for aligning the RNA-Seq reads to the assembled genome.
 
+### 3/5 
+Continued with the RNA mapping and submitted as batch job. Started with the differential expression analysis with Htseq.
