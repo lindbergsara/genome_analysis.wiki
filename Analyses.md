@@ -1,4 +1,14 @@
 ## Genome Assembly
+The genome assembly on the PacBio sequences was performed with Canu and submitted as batch job with the following command:
+```
+sbatch 1_genome_assembly.sh
+```
+
+## Quality control
+The quality control on the raw Illumina sequences was performed with FastQC and submitted as batch job with the following command:
+```
+sbatch 1_fastqc_raw.sh
+```
 
 ## Assembly evaluation
 Transferred reference genome from local computer to UPPMAX:
