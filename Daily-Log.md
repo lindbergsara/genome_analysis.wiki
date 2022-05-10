@@ -20,7 +20,11 @@ Created a script to perform assembly evaluation on the contigs from the genome a
 Downloaded _E. faecium_ genome from the NCBI Genome database (https://www.ncbi.nlm.nih.gov/bioproject/PRJEB19025) to local computer and transferred to UPPMAX with scp. Created a blast database of the FASTA sequence and used the database during the homology search. The search was performed with BLASTn, where the assembled genome was used as query. 
 
 ### 28/4
-Started to write a script for aligning the RNA-Seq reads to the assembled genome.
+Started to write a script for aligning the RNA-Seq reads to the assembled genome with BWA.
 
 ### 3/5 
-Continued with the RNA mapping and submitted as batch job. Started to create a script for the differential expression analysis, deleted the FASTA sequence from the annotated .gff file. 
+Continued with the RNA mapping and submitted as batch job. Started to create a script for the differential expression analysis with HTSeq and deleted the FASTA sequence from the annotated .gff file. 
+
+### 10/5 
+Continued with the differential expression analysis. The job failed the first time since I had not created any index for my bam files, so I created index with samtools index directly in the command line. Also, I had to rerun bwa and samtools sort for the replicate "RNA_70_serum_mapped.bam", since the indexing resulted in an error regarding the file format for that file only. After that the indexing worked for that file too. When everything was working I submitted the differential expression analysis as a batch job.   
+
