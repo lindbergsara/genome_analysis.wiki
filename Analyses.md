@@ -12,16 +12,16 @@ tar -xvf genome_assemblies_genome_fasta.tar
 ```
 
 ## Differential expression analysis
-The batch job for HTSeq failed the first time since I had not created any indices for my bam files. Therefore I created indices directly in the command line. The following command was used for the serum replicates, where XX is the number for each replicate respectively:
+The batch job for HTSeq failed the first time, since I had not created any indices for my bam files. Therefore I created indices directly in the command line. The following command was used for the serum replicates, where XX is the number for each replicate respectively:
 ```
 samtools index RNA_XX_serum_mapped.bam 
 ```
 
-and following command was used for the BH replicates, where XX is the number for each replicate respectively:
+and the following command was used for the BH replicates:
 ```
 samtools index RNA_BH_XX_mapped.bam
 ```
-For the relpicate "RNA_70_serum_mapped.bam" I had to rerun "bwa" and "samtools sort", since the indexing resulted in an error regarding the file format. The rerun was done with the following command:
+For the replicate "RNA_70_serum_mapped.bam" I had to rerun bwa and samtools sort, since the indexing resulted in an error regarding the file format. The rerun was done with the following command:
  
 ```
 bwa mem -t 4 /home/sali9490/genome_analysis/data/databases/assembled_genome_db /home/sali9490/genome_analysis/data/raw_data/transcriptomics_data/RNA-Seq_Serum/trim_paired_ERR1797970* | samtools sort -@ 4 -o /home/sali9490/genome_analysis/analyses/RNA-Seq/01_RNA_alignment_serum/RNA_70_serum_mapped.bam
