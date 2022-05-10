@@ -4,14 +4,7 @@ The genome assembly on the PacBio sequences was performed with Canu and submitte
 ```
 sbatch 1_genome_assembly.sh
 ```
-
-## Quality control
-The quality control on the raw Illumina sequences was performed with FastQC and submitted as batch job with the following command:
-```
-sbatch 1_fastqc_raw.sh
-```
-
-## Assembly evaluation
+### Assembly evaluation
 Transferred reference genome from local computer to UPPMAX:
 ```
 scp path_to_local_file path_to_folder_on_UPPMAX
@@ -22,7 +15,15 @@ Unzipped .tar file:
 tar -xvf genome_assemblies_genome_fasta.tar
 ```
 
-## Differential expression analysis
+## Illumina
+### Quality control
+The quality control on the raw Illumina sequences was performed with FastQC and submitted as batch job with the following command:
+```
+sbatch 1_fastqc_raw.sh
+```
+
+## RNA-Seq
+### Differential expression analysis
 The batch job for HTSeq failed the first time, since I had not created any indices for my bam files. Therefore I created indices directly in the command line. The following command was used for the serum replicates, where XX is the number for each replicate respectively:
 ```
 samtools index RNA_XX_serum_mapped.bam 
