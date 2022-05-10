@@ -2,7 +2,7 @@
 Created project plan.
 
 ### 30/3 
-Copied the Github repository to UPPMAX, created folder structure, .gitignore file and soft links to the raw data.
+Cloned the Github repository to UPPMAX, created folder structure, .gitignore file and soft links to the raw data.
 
 ### 8/4
 Created script to perform genome assembly on the PacBio sequences with Canu and submitted as batch job. Created script to perform quality control on the Illumina sequences with FastQC and submitted as batch job.
