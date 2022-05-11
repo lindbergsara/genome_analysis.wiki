@@ -28,3 +28,5 @@ Continued with the RNA mapping and submitted as batch job. Started to create a s
 ### 10/5 
 Continued with the differential expression analysis. The job failed the first time since I had not created any index for my bam files, so I created index with samtools index directly in the command line. Also, I had to rerun bwa and samtools sort for the replicate "RNA_70_serum_mapped.bam", since the indexing resulted in an error regarding the file format for that file only. After that the indexing worked for that file too. When everything was working I submitted the differential expression analysis as a batch job.   
 
+### 11/5 
+The output file from HTSeq is a file with counts, one for BH and one for serum. The files contains three replicates each. These had to be separated before using DESeq2, which resulted in 6 count files in total. Started to write a R script for DESeq2 analysis.  
