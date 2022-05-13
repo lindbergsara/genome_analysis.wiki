@@ -21,6 +21,16 @@ The assembly evaluation was performed on the contigs from the genome assembly an
 sbatch 2_assembly_evaluation.sh
 ```
 ### Structural and functional annotation 
+Prokka was used to perform structural and functional annotation on the assembled genome. The annotation was submitted as batch job with the following command:
+```
+sbatch 3_annotation.sh
+```   
+
+### Synteny comparison with a closely related genome
+Downloaded a E. faecium genome from the NCBI Genome database (https://www.ncbi.nlm.nih.gov/bioproject/PRJEB19025) to local computer and transferred to UPPMAX with scp. Created a blast database of the uploaded sequence and used the database during the homology search. The search was performed with BLASTn, where the assembled genome was used as query. The job was submitted as batch job with the following command:
+```
+sbatch 4_homology_search.sh
+```   
 
 ## Illumina
 ### Quality control
@@ -37,8 +47,17 @@ FastQC was used on the trimmed Illumina sequences and the quality was compared w
 ```
 sbatch 3_fastqc_trim.sh
 ```
+
 ## RNA-Seq
+### Alignment against the assembled genome
+Aligned the RNA-Sequences from the two conditions (BH and serum) to the assembled genome with bwa. The alignment was submitted as batch job with the following command:
+```
+sbatch 1_RNA_alignment.sh
+```
+
 ### Differential expression analysis
+Before using HTSeq for differential expression analysis the FASTA sequence in the .gff file from the annotation had to be deleted.   
+
 The batch job for HTSeq failed the first time, since I had not created any indices for my bam files. Therefore I created indices directly in the command line. The following command was used for the serum replicates, where XX is the number for each replicate respectively:
 ```
 samtools index RNA_XX_serum_mapped.bam 
