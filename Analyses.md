@@ -20,6 +20,7 @@ The assembly evaluation was performed on the contigs from the genome assembly an
 ```
 sbatch 2_assembly_evaluation.sh
 ```
+### Structural and functional annotation 
 
 ## Illumina
 ### Quality control
