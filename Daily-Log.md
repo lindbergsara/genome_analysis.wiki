@@ -32,4 +32,4 @@ Continued with the differential expression analysis. The job failed the first ti
 Had to rerun HTSeq for serum since I had forgot a backslash in the script, which resulted in an empty output file. The output files from HTSeq are two files with counts for the different conditions, one for BH and one for serum. The files contains three replicates each. These had to be separated before using DESeq2, which resulted in 6 count files in total. After this I wrote a R script for DESeq2 analysis and plotted the result.
 
 ### 13/5 
-Continued with the analysis of the DESeq2 plot and the result table. Created a .tsv file containing the protein codes and the log2FoldChange values from the result table. Picked out the 5 highest and 5 lowest values in the log2FoldChange column.    
+Continued with the analysis of the DESeq2 plot and the result table. Updated the R script so it created a .tsv file, containing the protein codes and the log2FoldChange values from the result table. Picked out the 5 highest and 5 lowest values in the log2FoldChange column.    
