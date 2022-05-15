@@ -56,7 +56,8 @@ sbatch 1_RNA_alignment.sh
 ```
 
 ### Differential expression analysis
-Before using HTSeq for differential expression analysis the FASTA sequence in the .gff file from the annotation had to be deleted.   
+#### HTSeq
+Before using HTSeq for differential expression analysis, the FASTA sequence in the .gff file (from the annotation) had to be deleted.   
 
 The batch job for HTSeq failed the first time, since I had not created any indices for my bam files. Therefore I created indices directly in the command line. The following command was used for the serum replicates, where XX is the number for each replicate respectively:
 ```
@@ -72,6 +73,12 @@ For the replicate "RNA_70_serum_mapped.bam" I had to rerun bwa and samtools sort
 ```
 bwa mem -t 4 /home/sali9490/genome_analysis/data/databases/assembled_genome_db /home/sali9490/genome_analysis/data/raw_data/transcriptomics_data/RNA-Seq_Serum/trim_paired_ERR1797970* | samtools sort -@ 4 -o /home/sali9490/genome_analysis/analyses/RNA-Seq/01_RNA_alignment_serum/RNA_70_serum_mapped.bam
 ```
+
+After the rerun, the indexing worked for all replicates and the differential expression analysis with HTSeq was submitted as batch job with the following command:
+```
+sbatch 2_differential_expression.sh
+```
+#### DESeq2
 HTSeq gave two output files, one for BH and one for serum. These files contained three replicates each, which had to be separated before using DESeq2. The replicates were separated with the following command:
 ```
 cut -d$'\t' -f 1,2 BH_counts > BH_1.txt
@@ -81,3 +88,19 @@ cut -d$'\t' -f 1,2 serum_counts > serum_1.txt
 cut -d$'\t' -f 1,3 serum_counts > serum_2.txt
 cut -d$'\t' -f 1,4 serum_counts > serum_3.txt
 ```
+DESeq2 is available as an R package and R is available at UPPMAX with the following command:
+```
+module load R_packages/4.1.1
+R
+```
+The above command gives the user a prompt where R can be run directly in the command line. The analysis with DESeq2 was performed with the script deseq2.R. The output from the R scipt is a plot and a .tsv file, containing the log2FoldChange values for each protein in ascending order. 
+
+The 5 proteins with the lowest value was picked with the following command (the flag is set to 6, since head also fetches the column name):
+```
+head -6 resultlog2.tsv
+```
+The 5 proteins with the highest value was picked with the following command:
+```
+tail -5 resultlog2.tsv
+```
+
