@@ -44,6 +44,7 @@ sbatch 3_annotation.sh
 The input to Prokka is contigs in fasta format from the assembly and the output is the annotated genome in gff format and several other files. In Figure 3 there is a summary of the results from Prokka.
 
 ![prokka_summary](https://user-images.githubusercontent.com/82642085/168605031-79c5d97e-8823-434d-8795-04f71a9dd19f.png)
+
 Figure 3. A summary of the results from the structural and functional annotation with Prokka.
 
 The table shows that the annotation resulted in 9 contigs and that 3118 CDS was found.
@@ -53,7 +54,14 @@ Downloaded a E. faecium genome from the NCBI Genome database (https://www.ncbi.n
 ```
 sbatch 4_homology_search.sh
 ```   
-The input to BLASTn is the blast database and the contigs from the genome assembly and the output is the search result as a tabular text file (see Figure 4).
+
+The first run with BLASTn was incorrect. The command was updated with the correct path to the output file, also, a flag for the output format was added. The rerun was made directly in the command line with the following command:
+
+```
+blastn -db /home/sali9490/genome_analysis/data/raw_data/reference_genome/e_faecium_db -num_threads 4 -query /home/sali9490/genome_analysis/analyses/PacBio/01_genome_assembly/pacbio_assembly.contigs.fasta -out /home/sali9490/genome_analysis/analyses/PacBio/04_homology_search/new_blast_e_faecium -outfmt 6
+```   
+
+The input to BLASTn is the blast database and the contigs from the genome assembly, and the output is the search result as a tabular text file (see Figure 4).
 
 ![blastn](https://user-images.githubusercontent.com/82642085/168602704-051c1654-217d-42f9-8b73-12687b6261b0.png)
    
