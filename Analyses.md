@@ -111,12 +111,13 @@ Aligned the RNA-Sequences from the two conditions (BH and serum) to the assemble
 ```
 sbatch 1_RNA_alignment.sh
 ```
+The input to bwa is the contigs from the assembly, but also trimmed RNA reads in fastq format. The output from bwa is mapped reads in bam format.    
 
 ### Differential expression analysis
 #### HTSeq
 Before using HTSeq for differential expression analysis, the FASTA sequence in the .gff file (from the annotation) had to be deleted.   
 
-The batch job for HTSeq failed the first time, since I had not created any indices for my bam files. Therefore I created indices directly in the command line. The following command was used for the serum replicates, where XX is the number for each replicate respectively:
+The batch job for HTSeq failed the first time, since no indices for the bam files had been created. Therefore indices were created directly in the command line. The following command was used for the serum replicates, where XX is the number for each replicate respectively:
 ```
 samtools index RNA_XX_serum_mapped.bam 
 ```
@@ -125,7 +126,7 @@ and the following command was used for the BH replicates:
 ```
 samtools index RNA_BH_XX_mapped.bam
 ```
-For the replicate "RNA_70_serum_mapped.bam" I had to rerun bwa and samtools sort, since the indexing resulted in an error regarding the file format. The rerun was done with the following command:
+For the replicate "RNA_70_serum_mapped.bam" bwa and samtools sort had to be run again, since the indexing resulted in an error regarding the file format. The rerun was done with the following command:
  
 ```
 bwa mem -t 4 /home/sali9490/genome_analysis/data/databases/assembled_genome_db /home/sali9490/genome_analysis/data/raw_data/transcriptomics_data/RNA-Seq_Serum/trim_paired_ERR1797970* | samtools sort -@ 4 -o /home/sali9490/genome_analysis/analyses/RNA-Seq/01_RNA_alignment_serum/RNA_70_serum_mapped.bam
@@ -135,8 +136,16 @@ After the rerun, the indexing worked for all replicates and the differential exp
 ```
 sbatch 2_differential_expression.sh
 ```
+The input to HTSeq is the mapped reads from the alignment with bwa in bam format, but also the annotated genome obtained from Prokka in gff format. The output from HTSeq is a file with read counts in txt format. One output file is created for each condition. In Figure 7 the head of the output file from the BH condition is shown.
+
+![htseq_BH_counts](https://user-images.githubusercontent.com/82642085/168671010-2f4a62c4-6dbe-4cc6-9eb1-88e2434368bf.png)
+
+Figure 7. The results from HTSeq for the BH condition.
+
+The first row of the file (Figure 7) shows that for gene ID EFEADKAH_00001 134 counts were found for replicate 1, 139 counts for replicate 2 and 136 counts for replicate 3.
+ 
 #### DESeq2
-HTSeq gave two output files, one for BH and one for serum. These files contained three replicates each, which had to be separated before using DESeq2. The replicates were separated with the following command:
+HTSeq gave two output files, one for BH and one for serum. These files contained three replicates each (see Figure 7), which had to be separated before using DESeq2. The replicates were separated with the following command:
 ```
 cut -d$'\t' -f 1,2 BH_counts > BH_1.txt
 cut -d$'\t' -f 1,3 BH_counts > BH_2.txt
@@ -150,7 +159,15 @@ DESeq2 is available as an R package and R is available at UPPMAX with the follow
 module load R_packages/4.1.1
 R
 ```
-The above command gives the user a prompt where R can be run directly in the command line. The analysis with DESeq2 was performed with the script deseq2.R. The output from the R scipt is a plot and a .tsv file, containing the log2FoldChange values for each protein in ascending order. 
+The above command gives the user a prompt where R can be run directly in the command line. The analysis with DESeq2 was performed with the script deseq2.R. 
+
+The input to DESeq2 is the count files obtained with HTSeq and the output from the R scipt is a plot and a .tsv file (containing the log2FoldChange values for each protein in ascending order). The plot is shown in Figure 8.
+
+![log2FoldChange](https://user-images.githubusercontent.com/82642085/168672847-10fe6507-018b-4f4b-97c5-97043cfbc6de.png)
+
+Figure 8. The plot obtained with DESeq2.
+
+The plot (Figure 8) 
 
 The 5 proteins with the lowest value was picked with the following command (the flag is set to 6, since head also fetches the column name):
 ```
