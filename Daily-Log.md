@@ -33,3 +33,7 @@ Had to rerun HTSeq for serum since I had forgot a backslash in the script, which
 
 ### 13/5 
 Continued with the analysis of the DESeq2 plot and the result table. Updated the R script so it created a .tsv file, containing the protein codes and the log2FoldChange values from the result table. Picked out the 5 highest and 5 lowest values in the log2FoldChange column.    
+
+### 16/5
+Realized that the output from BLASTn had the wrong format. The script for the homology search was updated, but BLASTn was run directly in the command line. The Github Wiki was updated with results and comments. 
+ 
