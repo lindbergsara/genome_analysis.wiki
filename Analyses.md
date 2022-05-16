@@ -6,15 +6,16 @@ sbatch 1_genome_assembly.sh
 ```
 The input to Canu is DNA reads in fastq format and the output is contigs in fasta format. A summary of the report from Canu is shown in Figure 1. 
 
-![report_canu](https://user-images.githubusercontent.com/82642085/168594620-559f10ea-9028-45b8-90ee-50623d6f886c.png)
+![report_canu](https://user-images.githubusercontent.com/82642085/168596361-b57019ed-6917-47d4-8b3e-ca6b1b3bf708.png)
+
 Figure 1. Summary of the results from Canu.
 
-The first row shows the fraction of reads which had at least one overlap and which reads that did not have any overlaps. In this case the fraction of reads that had an overlap is largest, which is good.         
+The first row shows the fraction of reads which had at least one overlap, but also which reads that did not have any overlaps. In this case the fraction of reads that had an overlap is largest, which is good.         
 
 ### Assembly evaluation
-Downloaded a reference genome from NCBI with accession number GCF_001720945.1 to use as a reference when performing assembly evaluation with Quast.
+A reference genome was downloaded from NCBI (accession number GCF_001720945.1) to use as a reference when performing assembly evaluation with Quast.
 
-Transferred the reference genome from local computer to UPPMAX:
+The reference genome was transferred from the local computer to UPPMAX with the following command:
 ```
 scp path_to_local_file path_to_folder_on_UPPMAX
 ```
@@ -27,6 +28,14 @@ The assembly evaluation was performed on the contigs from the genome assembly an
 ```
 sbatch 2_assembly_evaluation.sh
 ```
+The input to Quast is the contigs obtained from the genome assembly, but also the reference genome in fasta format. The output is a report in HTML format. The plot from the output can be seen in Figure 2.
+
+![quast_plot](https://user-images.githubusercontent.com/82642085/168598670-f4c4f2e8-7315-4f2f-b338-e96f51659c59.png)
+ 
+Figure 2. A comparison between the reference genome and the assembled genome.
+
+The plot shows that the first contig of the assembled genome is the longest, since it contains around 2.75 Mbp. The second contig is around 0.25 MBp long and the rest of the seven contigs is much shorter.  
+
 ### Structural and functional annotation 
 Prokka was used to perform structural and functional annotation on the assembled genome. The annotation was submitted as batch job with the following command:
 ```
