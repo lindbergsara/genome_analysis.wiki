@@ -47,7 +47,7 @@ The input to Prokka is contigs in fasta format from the assembly and the output 
 
 Figure 3. A summary of the results from the structural and functional annotation with Prokka.
 
-The table shows that the annotation resulted in 9 contigs and that 3118 CDS was found.
+The table (Figure 3) shows that the annotation resulted in 9 contigs and that 3118 CDS were found.
  
 ### Synteny comparison with a closely related genome
 Downloaded a E. faecium genome from the NCBI Genome database (https://www.ncbi.nlm.nih.gov/bioproject/PRJEB19025) to local computer and transferred to UPPMAX with scp. Created a blast database of the uploaded sequence and used the database during the homology search. The search was performed with BLASTn, where the assembled genome was used as query. The job was submitted as batch job with the following command:
