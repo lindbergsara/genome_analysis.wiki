@@ -169,12 +169,28 @@ Figure 8. The plot obtained with DESeq2.
 
 The plot (Figure 8) shows that the genes with higher values on the y-axis is more expressed by serum, while the genes with low values on the y-axis is more expressed by BH. 
 
-The 5 proteins with the lowest value in the .tsv file was picked with the following command (the flag is set to 6, since head also fetches the column name):
+The 5 gene IDs with the lowest value in the .tsv file was picked with the following command (the flag is set to 6, since head also fetches the column name):
 ```
 head -6 resultlog2.tsv
 ```
-The 5 proteins with the highest value was picked with the following command:
+
+The gene IDs and the log2FoldChange values can be seen in Figure 9.
+
+![log2_lowest](https://user-images.githubusercontent.com/82642085/168675783-36a67279-46ef-4fb1-9ecb-684338451042.png)
+
+Figure 9. The five lowest log2FoldChange and the corresponding gene IDs.
+
+The 5 gene IDs with the highest value was picked with the following command:
 ```
 tail -5 resultlog2.tsv
 ```
-The 
+
+The fetched gene IDs and the log2FoldChange values can be seen in Figure 10.
+
+![log2_highest](https://user-images.githubusercontent.com/82642085/168676047-3e6380c1-1708-4659-af25-767b9baf0c9b.png)
+
+Figure 10. The five highest log2FoldChange and the corresponding gene IDs.
+
+
+The protein names corresponding to the gene IDs could then be fetched from the annotated genome in fasta format with the following command:
+  
