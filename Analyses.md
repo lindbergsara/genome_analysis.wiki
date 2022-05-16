@@ -167,9 +167,9 @@ The input to DESeq2 is the count files obtained with HTSeq and the output from t
 
 Figure 8. The plot obtained with DESeq2.
 
-The plot (Figure 8) 
+The plot (Figure 8) shows that the genes with higher values on the y-axis is more expressed by serum, while the genes with low values on the y-axis is more expressed by BH. 
 
-The 5 proteins with the lowest value was picked with the following command (the flag is set to 6, since head also fetches the column name):
+The 5 proteins with the lowest value in the .tsv file was picked with the following command (the flag is set to 6, since head also fetches the column name):
 ```
 head -6 resultlog2.tsv
 ```
@@ -177,4 +177,4 @@ The 5 proteins with the highest value was picked with the following command:
 ```
 tail -5 resultlog2.tsv
 ```
-
+The 
