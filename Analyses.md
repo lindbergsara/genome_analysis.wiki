@@ -44,6 +44,7 @@ sbatch 3_annotation.sh
 The input to Prokka is contigs in fasta format from the assembly and the output is the annotated genome in gff format and several other files. In Figure 3 there is a summary of the results from Prokka.
 
 ![prokka_summary](https://user-images.githubusercontent.com/82642085/168605031-79c5d97e-8823-434d-8795-04f71a9dd19f.png)
+Figure 3. A summary of the results from the structural and functional annotation with Prokka.
 
 The table shows that the annotation resulted in 9 contigs and that 3118 CDS was found.
  
