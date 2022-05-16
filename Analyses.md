@@ -13,7 +13,7 @@ Figure 1. Summary of the results from Canu.
 The first row (Figure 1) shows the fraction of reads which had at least one overlap, but also which reads that did not have any overlaps. In this case the fraction of reads that had an overlap is largest, which is good, since the goal is that the majority of the reads are overlapping.         
 
 ### Assembly evaluation
-A reference genome was downloaded from NCBI (accession number GCF_001720945.1) to use as a reference when performing assembly evaluation with Quast.
+A reference genome was downloaded from NCBI (_E. faecium_ with accession number GCF_001720945.1) to use as a reference when performing assembly evaluation with Quast.
 
 The reference genome was transferred from the local computer to UPPMAX with the following command:
 ```
