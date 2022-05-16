@@ -34,7 +34,7 @@ The input to Quast is the contigs obtained from the genome assembly, but also th
  
 Figure 2. A comparison between the reference genome and the assembled genome.
 
-The plot shows that the first contig of the assembled genome is the longest, since it contains around 2.75 Mbp. The second contig is around 0.25 MBp long and the rest of the seven contigs is much shorter.  
+The plot (Figure 2) shows that the first contig of the assembled genome is the longest, since it contains around 2.75 Mbp. The second contig is around 0.25 MBp long and the rest of the seven contigs are much shorter.  
 
 ### Structural and functional annotation 
 Prokka was used to perform structural and functional annotation on the assembled genome. The annotation was submitted as batch job with the following command:
