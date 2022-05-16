@@ -41,8 +41,12 @@ Prokka was used to perform structural and functional annotation on the assembled
 ```
 sbatch 3_annotation.sh
 ```   
-The input to Prokka is contigs in fasta format from the assembly and the output is the annotated genome in gff format.    
+The input to Prokka is contigs in fasta format from the assembly and the output is the annotated genome in gff format and several other files. In Figure 3 there is a summary of the results from Prokka.
 
+![prokka_summary](https://user-images.githubusercontent.com/82642085/168605031-79c5d97e-8823-434d-8795-04f71a9dd19f.png)
+
+The table shows that the annotation resulted in 9 contigs and that 3118 CDS was found.
+ 
 ### Synteny comparison with a closely related genome
 Downloaded a E. faecium genome from the NCBI Genome database (https://www.ncbi.nlm.nih.gov/bioproject/PRJEB19025) to local computer and transferred to UPPMAX with scp. Created a blast database of the uploaded sequence and used the database during the homology search. The search was performed with BLASTn, where the assembled genome was used as query. The job was submitted as batch job with the following command:
 ```
@@ -54,7 +58,7 @@ The input to BLASTn is the blast database and the contigs from the genome assemb
    
 Figure 4. The head of the output file from BLASTn.
 
-
+The output file shows that 
 
 ## Illumina
 ### Quality control
