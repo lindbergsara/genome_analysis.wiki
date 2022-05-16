@@ -43,7 +43,7 @@ sbatch 3_annotation.sh
 ```   
 The input to Prokka is contigs in fasta format from the assembly and the output is the annotated genome in gff format and several other files. In Figure 3 there is a summary of the results from Prokka.
 
-![prokka_summary](https://user-images.githubusercontent.com/82642085/168605031-79c5d97e-8823-434d-8795-04f71a9dd19f.png)
+![prokka_summary](https://user-images.githubusercontent.com/82642085/168667990-a1b11a78-ec19-4286-8951-4750795627af.png)
 
 Figure 3. A summary of the results from the structural and functional annotation with Prokka.
 
