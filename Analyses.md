@@ -83,7 +83,7 @@ The input to FastQC is raw-reads in fastq format and the output is a report in H
 
 Figure 5. The results from FastQC for one input read.
 
-The plot (Figure 5) shows that most of the reads has high quality, but that it decreases at the end of the read.
+The plot (Figure 5) shows that most of the bases has high quality, but that the quality decreases at the end of the read.
 
 #### Trimmomatic
 Trimming of the Illumina sequences was done with Trimmomatic and submitted as batch job with the following command:
@@ -97,13 +97,13 @@ FastQC was used on the trimmed Illumina sequences and the quality was compared w
 ```
 sbatch 3_fastqc_trim.sh
 ```
-The input to FastQC was the trimmed reads obtained from Trimmomatic and the output is a report file in HTML format for each of the input reads. The report after trimming, for the same read that was seen in Figure 5, is shown in Figure 6.  
+The input to FastQC is the trimmed reads obtained from Trimmomatic and the output is a report file in HTML format for each of the input reads. The report after trimming (for the same read that was seen in Figure 5) is shown in Figure 6.  
 
 ![trimmed_reads](https://user-images.githubusercontent.com/82642085/168666196-684b5cf8-44ed-4faf-89ae-a33645ab7dac.png)
 
 Figure 6. The results from FastQC after trimming.
 
-When comparing the plots in Figure 5 and Figure 6, the 
+The plot (Figure 6) shows that all bases has high quality. Compared to the plot in Figure 5, the trimming resulted in a higher quality for the bases at the end of the read. 
 
 ## RNA-Seq
 ### Alignment against the assembled genome
