@@ -50,7 +50,7 @@ Figure 3. A summary of the results from the structural and functional annotation
 The table (Figure 3) shows that the annotation resulted in 9 contigs and that 3118 CDS were found.
  
 ### Synteny comparison with a closely related genome
-Downloaded a E. faecium genome from the NCBI Genome database (https://www.ncbi.nlm.nih.gov/bioproject/PRJEB19025) to local computer and transferred to UPPMAX with scp. Created a blast database of the uploaded sequence and used the database during the homology search. The search was performed with BLASTn, where the assembled genome was used as query. The job was submitted as batch job with the following command:
+Downloaded a _E. faecium_ genome from the NCBI Genome database (https://www.ncbi.nlm.nih.gov/bioproject/PRJEB19025) to local computer and transferred to UPPMAX with scp. Created a blast database of the uploaded sequence and used the database during the homology search. The search was performed with BLASTn, where the assembled genome was used as query. The job was submitted as batch job with the following command:
 ```
 sbatch 4_homology_search.sh
 ```   
@@ -63,7 +63,7 @@ blastn -db /home/sali9490/genome_analysis/data/raw_data/reference_genome/e_faeci
 
 The input to BLASTn is the blast database and the contigs from the genome assembly, and the output is the search result as a tabular text file (see Figure 4).
 
-![blastn](https://user-images.githubusercontent.com/82642085/168602704-051c1654-217d-42f9-8b73-12687b6261b0.png)
+
    
 Figure 4. The head of the output file from BLASTn.
 
