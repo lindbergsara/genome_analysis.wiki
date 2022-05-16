@@ -4,6 +4,13 @@ The genome assembly on the PacBio sequences was performed with Canu and submitte
 ```
 sbatch 1_genome_assembly.sh
 ```
+The input to Canu is DNA reads in fastq format and the output is contigs in fasta format. A summary of the report from Canu is shown in Figure 1. 
+
+![report_canu](https://user-images.githubusercontent.com/82642085/168594620-559f10ea-9028-45b8-90ee-50623d6f886c.png)
+Figure 1. Summary of the results from Canu.
+
+The first row shows the fraction of reads which had at least one overlap and which reads that did not have any overlaps. In this case the fraction of reads that had an overlap is largest, which is good.         
+
 ### Assembly evaluation
 Downloaded a reference genome from NCBI with accession number GCF_001720945.1 to use as a reference when performing assembly evaluation with Quast.
 
