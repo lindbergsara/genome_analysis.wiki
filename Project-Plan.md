@@ -10,6 +10,8 @@ Figure 1. Flow chart of the different analyses.
 
 Some changes were made to the analysis pipeline. See the updated version of the flow chart in Figure 2. 
 
+![updated_analyse_flow](https://user-images.githubusercontent.com/82642085/168585226-fee6e73e-b3aa-4a98-93f3-f90e1a8b56d9.png)
+
 Figure 2. Updated flow chart of the different analyses.
 
 ## What is the time frame for the project?
