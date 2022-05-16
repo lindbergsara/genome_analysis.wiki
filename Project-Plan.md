@@ -8,6 +8,10 @@ The basic analyses that will be performed is genome assembly with PacBio reads, 
 
 Figure 1. Flow chart of the different analyses.
 
+Some changes were made to the analysis pipeline. See the updated version of the flow chart in Figure 2. 
+
+Figure 2. Updated flow chart of the different analyses.
+
 ## What is the time frame for the project?
 * 29/3 Project planning
 * 8/4 Compulsory computer Lab
