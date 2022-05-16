@@ -191,6 +191,21 @@ The fetched gene IDs and the log2FoldChange values can be seen in Figure 10.
 
 Figure 10. The five highest log2FoldChange and the corresponding gene IDs.
 
+The protein names corresponding to the gene IDs could then be fetched from the annotated genome in fasta format with the following command, where XXX is the number for each gene ID respectively:
 
-The protein names corresponding to the gene IDs could then be fetched from the annotated genome in fasta format with the following command:
-  
+```
+grep EFEADKAH_00XXX E_faecium.faa
+```
+
+The proteins with the lowest log2FoldChange values can be seen in Figure 11.
+
+![proteins_lowest](https://user-images.githubusercontent.com/82642085/168677682-0c15c4f9-c969-4477-8e8e-87383db67f79.png)
+
+Figure 11. The proteins corresponding to the gene IDs with the lowest log2FoldChange values.
+
+The proteins with the highest log2FoldChange values can be seen in Figure 12.
+
+![proteins_highest](https://user-images.githubusercontent.com/82642085/168677902-bb016527-029d-4317-be4c-511c9d95f9e8.png)
+
+Figure 12. The proteins corresponding to the gene IDs with the highest log2FoldChange values.
+ 
