@@ -65,13 +65,13 @@ The first run with BLASTn was incorrect. The command was updated with the correc
 blastn -db /home/sali9490/genome_analysis/data/raw_data/reference_genome/e_faecium_db -num_threads 4 -query /home/sali9490/genome_analysis/analyses/PacBio/01_genome_assembly/pacbio_assembly.contigs.fasta -out /home/sali9490/genome_analysis/analyses/PacBio/04_homology_search/new_blast_e_faecium -outfmt 6
 ```   
 
-The input to BLASTn is the blast database and the contigs from the genome assembly, and the output is the search result as a tabular text file. The result can be viewed with Artemis Comparison Tool (ACT). ACT takes the reference genome used for BLASTn, the assembled genome and the result from BLASTn as input. The result can be viewed in Figure 4.
+The input to BLASTn is the blast database and the contigs from the genome assembly, and the output is the search result as a tabular text file. The result can be viewed with Artemis Comparison Tool (ACT). ACT takes the reference genome used for BLASTn, the assembled genome and the result from BLASTn as input. The result can be viewed in Figure 5.
 
 ![act_plot](https://user-images.githubusercontent.com/82642085/168811222-7bb82af9-635e-4680-85c8-2084340615c1.png)
    
-Figure 4. The output from ACT.
+Figure 5. The output from ACT.
 
-The plot (Figure 4) shows that the reference genome and the assembled genome have some larger regions that are matching. The blue regions mean that the genes are matching but that the order of the genes are inverted. The red regions mean that the genes are matching and also are found in the same order. 
+The plot (Figure 5) shows that the reference genome and the assembled genome have some larger regions that are matching. The blue regions mean that the genes are matching but that the order of the genes are inverted. The red regions mean that the genes are matching and also are found in the same order. 
 
 ## Illumina
 ### Quality control
@@ -81,13 +81,13 @@ The quality control on the raw Illumina sequences was performed with FastQC and 
 sbatch 1_fastqc_raw.sh
 ```
 
-The input to FastQC is raw-reads in fastq format and the output is a report in HTML format for each of the input reads. The report for one of the input reads is shown in Figure 5.
+The input to FastQC is raw-reads in fastq format and the output is a report in HTML format for each of the input reads. The report for one of the input reads is shown in Figure 6.
 
 ![raw_reads](https://user-images.githubusercontent.com/82642085/168664547-1be487a3-9271-4efa-bf58-7b2f8c37d9fe.png)
 
-Figure 5. The results from FastQC for one input read.
+Figure 6. The results from FastQC for one input read.
 
-The plot (Figure 5) shows that most of the bases has high quality, but that the quality decreases at the end of the read.
+The plot (Figure 6) shows that most of the bases has high quality, but that the quality decreases at the end of the read.
 
 #### Trimmomatic
 Trimming of the Illumina sequences was done with Trimmomatic and submitted as batch job with the following command:
@@ -101,13 +101,13 @@ FastQC was used on the trimmed Illumina sequences and the quality was compared w
 ```
 sbatch 3_fastqc_trim.sh
 ```
-The input to FastQC is the trimmed reads obtained from Trimmomatic and the output is a report file in HTML format for each of the input reads. The report after trimming (for the same read that was seen in Figure 5) is shown in Figure 6.  
+The input to FastQC is the trimmed reads obtained from Trimmomatic and the output is a report file in HTML format for each of the input reads. The report after trimming (for the same read that was seen in Figure 6) is shown in Figure 7.  
 
 ![trimmed_reads](https://user-images.githubusercontent.com/82642085/168666196-684b5cf8-44ed-4faf-89ae-a33645ab7dac.png)
 
-Figure 6. The results from FastQC after trimming.
+Figure 7. The results from FastQC after trimming.
 
-The plot (Figure 6) shows that all bases has high quality. Compared to the plot in Figure 5, the trimming resulted in a higher quality for the bases at the end of the read. 
+The plot (Figure 7) shows that all bases has high quality. Compared to the plot in Figure 6, the trimming resulted in a higher quality for the bases at the end of the read. 
 
 ## RNA-Seq
 ### Alignment against the assembled genome
@@ -140,16 +140,16 @@ After the rerun, the indexing worked for all replicates and the differential exp
 ```
 sbatch 2_differential_expression.sh
 ```
-The input to HTSeq is the mapped reads from the alignment with bwa in bam format, but also the annotated genome obtained from Prokka in gff format. The output from HTSeq is a file with read counts in txt format. One output file is created for each condition. In Figure 7 the head of the output file from the BH condition is shown.
+The input to HTSeq is the mapped reads from the alignment with bwa in bam format, but also the annotated genome obtained from Prokka in gff format. The output from HTSeq is a file with read counts in txt format. One output file is created for each condition. In Figure 8 the head of the output file from the BH condition is shown.
 
 ![htseq_BH_counts](https://user-images.githubusercontent.com/82642085/168671010-2f4a62c4-6dbe-4cc6-9eb1-88e2434368bf.png)
 
-Figure 7. The results from HTSeq for the BH condition.
+Figure 8. The results from HTSeq for the BH condition.
 
-The first row of the file (Figure 7) shows that for gene ID EFEADKAH_00001 134 counts were found for replicate 1, 139 counts for replicate 2 and 136 counts for replicate 3.
+The first row of the file (Figure 8) shows that for gene ID EFEADKAH_00001 134 counts were found for replicate 1, 139 counts for replicate 2 and 136 counts for replicate 3.
  
 #### DESeq2
-HTSeq gave two output files, one for BH and one for serum. These files contained three replicates each (see Figure 7), which had to be separated before using DESeq2. The replicates were separated with the following command:
+HTSeq gave two output files, one for BH and one for serum. These files contained three replicates each (see Figure 8), which had to be separated before using DESeq2. The replicates were separated with the following command:
 ```
 cut -d$'\t' -f 1,2 BH_counts > BH_1.txt
 cut -d$'\t' -f 1,3 BH_counts > BH_2.txt
@@ -165,35 +165,35 @@ R
 ```
 The above command gives the user a prompt where R can be run directly in the command line. The analysis with DESeq2 was performed with the script deseq2.R. 
 
-The input to DESeq2 is the count files obtained with HTSeq and the output from the R scipt is a plot and a .tsv file (containing the log2FoldChange values for each protein in ascending order). The plot is shown in Figure 8.
+The input to DESeq2 is the count files obtained with HTSeq and the output from the R scipt is a plot and a .tsv file (containing the log2FoldChange values for each protein in ascending order). The plot is shown in Figure 9.
 
 ![log2FoldChange](https://user-images.githubusercontent.com/82642085/168672847-10fe6507-018b-4f4b-97c5-97043cfbc6de.png)
 
-Figure 8. The plot obtained with DESeq2.
+Figure 9. The plot obtained with DESeq2.
 
-The plot (Figure 8) shows that the genes with higher values on the y-axis is more expressed by serum, while the genes with low values on the y-axis is more expressed by BH. 
+The plot (Figure 9) shows that the genes with higher values on the y-axis is more expressed by serum, while the genes with low values on the y-axis is more expressed by BH. 
 
 The 5 gene IDs with the lowest value in the .tsv file was picked with the following command (the flag is set to 6, since head also fetches the column name):
 ```
 head -6 resultlog2.tsv
 ```
 
-The gene IDs and the log2FoldChange values can be seen in Figure 9. The low log2FoldChange means in this case that the genes are more expressed by BH.  
+The gene IDs and the log2FoldChange values can be seen in Figure 10. The low log2FoldChange means in this case that the genes are more expressed by BH.  
 
 ![log2_lowest](https://user-images.githubusercontent.com/82642085/168675783-36a67279-46ef-4fb1-9ecb-684338451042.png)
 
-Figure 9. The five lowest log2FoldChange and the corresponding gene IDs.
+Figure 10. The five lowest log2FoldChange and the corresponding gene IDs.
 
 The 5 gene IDs with the highest value was picked with the following command:
 ```
 tail -5 resultlog2.tsv
 ```
 
-The fetched gene IDs and the log2FoldChange values can be seen in Figure 10. The high log2FoldChange means in this case that the genes are more expressed by serum.  
+The fetched gene IDs and the log2FoldChange values can be seen in Figure 11. The high log2FoldChange means in this case that the genes are more expressed by serum.  
 
 ![log2_highest](https://user-images.githubusercontent.com/82642085/168676047-3e6380c1-1708-4659-af25-767b9baf0c9b.png)
 
-Figure 10. The five highest log2FoldChange and the corresponding gene IDs.
+Figure 11. The five highest log2FoldChange and the corresponding gene IDs.
 
 The protein names corresponding to the gene IDs could then be fetched from the annotated genome in fasta format with the following command, where XXX is the number for each gene ID respectively:
 
@@ -201,15 +201,15 @@ The protein names corresponding to the gene IDs could then be fetched from the a
 grep EFEADKAH_00XXX E_faecium.faa
 ```
 
-The proteins with the lowest log2FoldChange values can be seen in Figure 11. 
+The proteins with the lowest log2FoldChange values can be seen in Figure 12. 
 
 ![proteins_lowest](https://user-images.githubusercontent.com/82642085/168809914-026d331f-be5e-4ee3-b396-3e77193b3317.png)
 
-Figure 11. The proteins corresponding to the gene IDs with the lowest log2FoldChange values.
+Figure 12. The proteins corresponding to the gene IDs with the lowest log2FoldChange values.
 
-The proteins with the highest log2FoldChange values can be seen in Figure 12.
+The proteins with the highest log2FoldChange values can be seen in Figure 13.
 
 ![proteins_highest](https://user-images.githubusercontent.com/82642085/168677902-bb016527-029d-4317-be4c-511c9d95f9e8.png)
 
-Figure 12. The proteins corresponding to the gene IDs with the highest log2FoldChange values.
+Figure 13. The proteins corresponding to the gene IDs with the highest log2FoldChange values.
  
