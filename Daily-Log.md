@@ -36,4 +36,7 @@ Continued with the analysis of the DESeq2 plot and the result table. Updated the
 
 ### 16/5
 Realized that the output from BLASTn had the wrong format. The script for the homology search was updated, but BLASTn was run directly in the command line. The Github Wiki was updated with results and comments. 
+
+### 17/5
+Visualized the results from BLASTn with Artemis Comparison Tool (ACT). Updated the Github Wiki.
  
