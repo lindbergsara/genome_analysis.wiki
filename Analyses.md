@@ -111,7 +111,7 @@ The plot (Figure 7) shows that all bases has high quality. Compared to the plot 
 
 ## RNA-Seq
 ### Alignment against the assembled genome
-Aligned the RNA-Sequences from the two conditions (BH and serum) to the assembled genome with bwa. The alignment was submitted as batch job with the following command:
+The RNA-Sequences from the two conditions; rich medium (referred to as BH) and heat-inactivated serum from human (referred to as serum), were aligned to the assembled genome with bwa. The alignment was submitted as batch job with the following command:
 ```
 sbatch 1_RNA_alignment.sh
 ```
