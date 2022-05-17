@@ -174,7 +174,7 @@ The 5 gene IDs with the lowest value in the .tsv file was picked with the follow
 head -6 resultlog2.tsv
 ```
 
-The gene IDs and the log2FoldChange values can be seen in Figure 9.
+The gene IDs and the log2FoldChange values can be seen in Figure 9. The low log2FoldChange means in this case that the genes are more expressed by BH.  
 
 ![log2_lowest](https://user-images.githubusercontent.com/82642085/168675783-36a67279-46ef-4fb1-9ecb-684338451042.png)
 
@@ -185,7 +185,7 @@ The 5 gene IDs with the highest value was picked with the following command:
 tail -5 resultlog2.tsv
 ```
 
-The fetched gene IDs and the log2FoldChange values can be seen in Figure 10.
+The fetched gene IDs and the log2FoldChange values can be seen in Figure 10. The high log2FoldChange means in this case that the genes are more expressed by serum.  
 
 ![log2_highest](https://user-images.githubusercontent.com/82642085/168676047-3e6380c1-1708-4659-af25-767b9baf0c9b.png)
 
@@ -197,7 +197,7 @@ The protein names corresponding to the gene IDs could then be fetched from the a
 grep EFEADKAH_00XXX E_faecium.faa
 ```
 
-The proteins with the lowest log2FoldChange values can be seen in Figure 11.
+The proteins with the lowest log2FoldChange values can be seen in Figure 11. 
 
 ![proteins_lowest](https://user-images.githubusercontent.com/82642085/168677682-0c15c4f9-c969-4477-8e8e-87383db67f79.png)
 
