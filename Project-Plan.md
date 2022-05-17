@@ -31,6 +31,10 @@ The data that will be handled for grade 3 is PacBio, Illumina and RNA-Seq. For t
 ### Working directory
 When creating the working directory the data and code will be separated. The code and small data files will be kept in a repository with version control, while the big data files will not be included in the repository. The different files will be saved with unique and informative names. However, the raw data will be kept with the original names and fetched with symbolic links.
 
-Some of the folders/files will be generated with numbers in their names. This might be helpful to remember in which order the analyses was performed and when the files was created.   
+Some of the folders/files will be generated with numbers in their names. This might be helpful to remember in which order the analyses was performed and when the files was created. Big data files will be compressed to save storage resources, especially files in FASTQ and SAM format.   
 
-Big data files will be compressed to save storage resources, especially files in FASTQ and SAM format.     
+Figure 1 shows the folder structure for the local repository at UPPMAX, all these files are not pushed to Github.
+
+![folder_structure](https://user-images.githubusercontent.com/82642085/168836313-60d09560-a7c1-4f01-aa58-714bf81a3ac7.png)
+
+Figure 1. Folder structure for the repository at UPPMAX.  
