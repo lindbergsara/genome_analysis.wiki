@@ -1,4 +1,4 @@
-****This is the wiki for the genome analysis project inspired by the paper "RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant _Enterococcus faecium_ during growth in human serum" by Zhang _et al._ (2017). 
+**This is the wiki for the genome analysis project inspired by the paper "RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant _Enterococcus faecium_ during growth in human serum" by Zhang _et al._ (2017).** 
 
 All the scripts and some other files can be found in the section Code. In the folder named code all the scripts are sorted in the subfolders PacBio, Illumina and RNA-Seq. The analyses performed on the PacBio sequences are found in the PacBio folder, analyses performed on Illumina sequnces are found in the Illumina folder and so on.    
 
