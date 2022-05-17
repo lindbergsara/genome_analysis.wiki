@@ -199,7 +199,7 @@ grep EFEADKAH_00XXX E_faecium.faa
 
 The proteins with the lowest log2FoldChange values can be seen in Figure 11. 
 
-![proteins_lowest](https://user-images.githubusercontent.com/82642085/168677682-0c15c4f9-c969-4477-8e8e-87383db67f79.png)
+![proteins_lowest](https://user-images.githubusercontent.com/82642085/168809914-026d331f-be5e-4ee3-b396-3e77193b3317.png)
 
 Figure 11. The proteins corresponding to the gene IDs with the lowest log2FoldChange values.
 
