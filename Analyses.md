@@ -61,13 +61,13 @@ The first run with BLASTn was incorrect. The command was updated with the correc
 blastn -db /home/sali9490/genome_analysis/data/raw_data/reference_genome/e_faecium_db -num_threads 4 -query /home/sali9490/genome_analysis/analyses/PacBio/01_genome_assembly/pacbio_assembly.contigs.fasta -out /home/sali9490/genome_analysis/analyses/PacBio/04_homology_search/new_blast_e_faecium -outfmt 6
 ```   
 
-The input to BLASTn is the blast database and the contigs from the genome assembly, and the output is the search result as a tabular text file (see Figure 4).
+The input to BLASTn is the blast database and the contigs from the genome assembly, and the output is the search result as a tabular text file. The result can be viewed with Artemis Comparison Tool (ACT). ACT takes the reference genome used for BLASTn, the assembled genome and the result from BLASTn as input. The result can be viewed in Figure 4.
 
-
+![act_plot](https://user-images.githubusercontent.com/82642085/168811222-7bb82af9-635e-4680-85c8-2084340615c1.png)
    
-Figure 4. The head of the output file from BLASTn.
+Figure 4. The output from ACT.
 
-The output file shows that 
+The plot (Figure 4) shows that the reference genome and the assembled genome have some larger regions that are matching. The blue regions mean that the genes are matching but that the order of the genes are inverted. The red regions mean that the genes are matching and also are found in the same order. 
 
 ## Illumina
 ### Quality control
