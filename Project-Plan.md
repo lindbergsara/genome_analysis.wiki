@@ -2,7 +2,7 @@
 The purpose with this project is to identify genes that contribute to growth of _E. faecium_ in human serum. To investigate this a genome assembly will be performed on _E. faecium_, then RNA-Seq data will be used to compare the differential gene expression of the bacteria on human serum against rich medium. For the higher grades, Tn-Seq data will be used to identify the genes that contribute to the survival and growth of _E. faecium_ in human serum.    
 
 ## What type of analyses will be performed?
-The basic analyses that will be performed is genome assembly with PacBio reads, assembly evaluation, structural and functional annotation, synteny comparison with a closely related genome, reads preprocessing (trimming + quality check), RNA-Seq reads alignment against the assembled genome and differential expression analysis between rich medium and heat-inactivated serum conditions. See the flow chart of analyses in Figure 1.
+The basic analyses that will be performed is genome assembly with PacBio reads, assembly evaluation, structural and functional annotation, synteny comparison with a closely related genome, reads preprocessing (trimming + quality check), RNA-Seq reads alignment against the assembled genome and differential expression analysis between rich medium (HBH) and heat-inactivated serum (serum) conditions. See the flow chart of analyses in Figure 1.
 
 ![analyse_flow](https://user-images.githubusercontent.com/82642085/160620515-d27f7b90-6b4f-4654-9839-d5e040968fc3.png)
 
