@@ -1,1 +1,6 @@
-# General thoughts
+## General thoughts
+The purpose with this project was to identify genes that contribute to growth of _E. faecium_ in human serum. To investigate this a genome assembly was performed on PacBio sequences, which were later annotated. RNA-Seq data was aligned to the assembled genome to enable differential expression analysis for two different conditions. The first condition was human serum and the second condition was rich medium. 
+
+The analysis showed that the five gene IDs that is more expressed by serum are EFEADKAH_00585, EFEADKAH_00586, EFEADKAH_00589, EFEADKAH_00587 and EFEADKAH_00588. These genes correspond to the proteins Amidophosphoribosyltransferase, Phosphoribosylformylglycinamidine synthase subunit PurL, Phosphoribosylaminoimidazole-succinocarboxamide synthase, Phosphoribosylformylglycinamidine synthase subunit PurQ and Phosphoribosylformylglycinamidine synthase subunit PurS. 
+
+The five gene IDs that is more expressed by BH are EFEADKAH_00193, EFEADKAH_00839, EFEADKAH_00838, EFEADKAH_00194 and EFEADKAH_00837. These genes correspond to the proteins Tagatose-6-phosphate kinase, Acyl carrier protein, Malonyl CoA-acyl carrier protein transacylase, PTS system fructose-specific EIIABC component and reductase FabG.
