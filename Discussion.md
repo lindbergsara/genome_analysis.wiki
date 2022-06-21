@@ -6,3 +6,5 @@ The five gene IDs that is more expressed in rich medium are EFEADKAH_00193, EFEA
 
 In the article written by Zhang et al. (2017), genes related to purine metabolism were found to be required for growth in human serum.
 The conclusion from the article was that nucleotide biosynthesis and carbohydrate metabolism are critical for the survival of _E. faecium_ in the blood stream (Zhang et al. 2017). During this genome analysis project it was found that three types of Phosphoribosylformylglycinamidine were more upregulated by serum than rich medium. Phosphoribosylformylglycinamidine is an enzyme connected to purine metabolism, which is the same the function that the article by Zhang et al. (2017) stated as required for growth in human serum. However, further analysis of the samples would have to be done to confirm the conclusion in the article.     
+
+### Assembly evaluation
